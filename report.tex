@@ -1,0 +1,87 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage[margin=1.7cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs,tabularx,array}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.25em}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{5pt}
+\captionsetup[table]{font=small,labelfont=bf,skip=3pt}
+\definecolor{tablegray}{gray}{0.94}
+\title{\vspace{-1.3em}\textbf{Local Opposition to Data-Centre Projects in France}\\[-0.2em]
+\large Exploratory statistical results}
+\author{Alessio Noceea \and Tomàs Planelles }
+\date{December 2026}
+\begin{document}
+\maketitle
+\vspace{-1.8em}
+
+\section{Objective and data}
+
+\section{Logistic regression}
+The reference category is announced projects. The status-only model uses all 122 projects; the combined model adds four standardised local variables: log data-centre concentration within 10 km, log industrial legacy within 5 km, log population within 5 km, and transport/logistics land-use share within 200 m. Odds ratios (OR) compare the odds of recorded opposition with the reference category; values above one indicate higher odds and values below one lower odds. Confidence intervals are HC3 95\% intervals.
+
+\begin{table}[H]
+\centering\small
+\caption{Status-only model: odds of recorded opposition}
+\rowcolors{2}{tablegray}{white}
+\begin{tabular}{lrrr}
+\toprule
+Project status & OR & 95\% CI & $p$-value \\
+\midrule
+Under construction & 6.28 & [1.67, 23.66] & 0.007 \\
+Under review & 7.85 & [3.06, 20.11] & $<0.001$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both advanced stages are associated with substantially higher odds of recorded opposition than the announced stage. The estimated odds are about six times higher for projects under construction and nearly eight times higher for projects under review; both associations are statistically significant. This is consistent with the raw opposition rates in Section 2, but it does not establish that project maturity causes opposition.
+
+\begin{table}[H]
+\centering\small
+\caption{Combined model: local characteristics, controlling for status}
+\rowcolors{2}{tablegray}{white}
+\begin{tabular}{lrrr}
+\toprule
+Local characteristic & OR & 95\% CI & $p$-value \\
+\midrule
+Data-centre concentration (10 km) & 1.35 & [0.71, 2.57] & 0.361 \\
+Industrial legacy (5 km) & 0.99 & [0.50, 1.93] & 0.964 \\
+Population (5 km) & 0.76 & [0.38, 1.51] & 0.428 \\
+Transport/logistics share (200 m) & 1.20 & [0.69, 2.06] & 0.520 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Once project status is included, none of the four local characteristics is statistically significant: every confidence interval includes one. The point estimates suggest higher odds with data-centre concentration and transport/logistics land use, and lower odds with population, while industrial legacy is close to no association. However, the intervals are wide, so these estimates do not provide clear evidence for any of these relationships.
+
+\begin{table}[H]
+\centering\small
+\caption{Model fit and nested comparison}
+\rowcolors{2}{tablegray}{white}
+\begin{tabular}{lrr}
+\toprule
+Fit statistic & Status-only & Status + local variables \\
+\midrule
+Observations & 122 & 122 \\
+McFadden pseudo-$R^2$ & 0.152 & 0.161 \\
+AIC & 132.90 & 139.63 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Adding the four local variables increases pseudo-$R^2$ only slightly, while AIC becomes higher. More importantly, the nested likelihood-ratio test finds no improvement over the status-only model ($\chi^2(4)=1.265$, $p=0.867$). Thus, these variables do not add detectable explanatory power in this sample and specification. This should not be interpreted as proof that local context is irrelevant: only 37 projects have recorded opposition, and the wide confidence intervals indicate limited precision.
+
+\section{Conclusion}
+Recorded opposition is strongly associated with project maturity: announced projects have a substantially lower opposition rate than projects under review or construction. None of the 14 selected variables is significant in the full-sample univariate comparisons, while the industrial-legacy result among advanced projects remains a nominal, exploratory signal. The four selected local variables do not improve the status-only logistic model ($p=0.867$). Overall, the dataset is not sufficient to validate a site-selection score, given missing project-capacity data, uncertain variable definitions, the absence of a suitable grid-congestion measure for H2, and only seven legal challenges for H12. H13 is not estimated in this analysis.
+
+\section{References}
+\end{document}
