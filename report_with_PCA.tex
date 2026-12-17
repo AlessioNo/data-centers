@@ -13,116 +13,76 @@
 \usepackage{graphicx}
 \usepackage[colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.28em}
-\renewcommand{\arraystretch}{1.08}
-\setlength{\tabcolsep}{4.5pt}
-\captionsetup[table]{font=small,labelfont=bf,skip=3pt}
+\setlength{\parskip}{0.35em}
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{5pt}
+\captionsetup[table]{font=small,labelfont=bf,skip=4pt}
+\captionsetup[figure]{font=small,labelfont=bf,skip=4pt}
 \definecolor{tablegray}{gray}{0.94}
+
 \title{\vspace{-1.3em}\textbf{Local Opposition to Data-Centre Projects in France}\\[-0.2em]
-<<<<<<< HEAD
 \large Exploratory statistical analysis}
 \author{Alessio Nocera \and Tom\`as Planelles}
-=======
-\large Exploratory statistical results}
-\author{Alessio Nocera \and Tomàs Planelles }
->>>>>>> e71483e55586bc7ae4238ee1e29a22370a1accd2
 \date{December 2026}
+
 \begin{document}
 \maketitle
 \vspace{-1.8em}
 
 \section{Objective and data}
-<<<<<<< HEAD
-The objective, following the Natixis course slides, is to identify local characteristics associated with recorded opposition to data-centre projects in France and assess whether the available data can inform site-selection screening. The workbook contains 476 sites and 80 variables. The analysis focuses on the 122 projects: all 354 existing data centres have opposition coded as zero because the source records contestations against projects, not existing sites. Among the projects, 37 (30.3\%) have recorded opposition. There are only seven legal challenges (two temporary suspensions, one refusal and four ongoing procedures), too few for a reliable model of legal outcomes. Opposition is therefore the sole modelled outcome.
 
-\textbf{Outcome definition.} The response measures \emph{documented opposition} as recorded by the source map; it is not an independently verified measure of all opposition. Differences in documentation coverage may therefore affect the observed outcome.
+This study examines whether local characteristics are associated with recorded opposition to data-centre projects in France. The motivation is practical: could the available geographical data help identify sites that may face greater opposition, and eventually inform a site-selection screening tool?
+
+The workbook contains 476 sites and 80 variables. The analysis uses the 122 projects, rather than the 354 existing data centres. Existing centres are coded as having no opposition because the source records contestation against projects; treating them as non-opposed observations would therefore mix two different populations. Among the 122 projects, 37 (30.3\%) have recorded opposition. Only seven projects face a legal challenge (two temporary suspensions, one refusal and four ongoing procedures). This is too small a group for a meaningful model of legal outcomes, so recorded opposition is the outcome considered here.
+
+The data combine the project and opposition map with geographical and socio-economic indicators described in the project workbook. Several limitations affect what can be tested. Capacity is available for only 67 projects, there is no suitable measure of grid congestion, and some columns have labels that do not match their contents. Those ambiguous columns were excluded rather than assigned an uncertain interpretation.
 
 \section{Exploratory analysis}
-Fourteen variables were selected across project size, data-centre concentration, water, socio-economic conditions, population, industrial legacy and land use. Opposed and non-opposed projects were compared using two-sided Mann--Whitney tests. No variable is significant at the 5\% level in the full sample, and all rank-biserial effect sizes are small ($|r|\leq 0.17$). The strongest univariate signal is existing data-centre concentration within 10 km (median 4 versus 1, $p=0.119$).
+
+Fourteen variables were selected to represent project size, data-centre concentration, water conditions, socio-economic context, population, industrial legacy and land use. Opposed and non-opposed projects were compared using two-sided Mann--Whitney tests. None of the 14 comparisons is significant at the 5\% level, and the rank-biserial effect sizes are small ($|r|\leq 0.17$).
+
+The largest difference is in the number of existing data centres within 10 km: the median is four around opposed projects and one around projects without recorded opposition ($p=0.119$). The per-capita concentration measure gives a similar, but still inconclusive, result ($p=0.127$). The comparisons for unused land and transport/logistics land use are also weak ($p=0.262$ and $p=0.280$).
 
 \begin{table}[H]
 \centering\small
-\caption{Selected exploratory comparisons and multiple-testing results}
+\caption{Selected comparisons between projects with and without recorded opposition}
 \rowcolors{2}{tablegray}{white}
 \begin{tabularx}{\textwidth}{@{}Xrrr@{}}
 \toprule
-Comparison & No opposition median & Opposition median & Raw $p$-value\\
+Variable & No opposition median & Opposition median & $p$-value\\
 \midrule
 Existing data centres within 10 km & 1 & 4 & 0.119\\
 Data centres per 100,000 inhabitants (10 km) & 0.31 & 0.64 & 0.127\\
-Unused/abandoned land share (200 m, \%) & 0.0 & 0.5 & 0.262\\
+Unused or abandoned land share (200 m, \%) & 0.0 & 0.5 & 0.262\\
 Transport/logistics land share (200 m, \%) & 13.1 & 15.8 & 0.280\\
 \bottomrule
 \end{tabularx}
 \vspace{2pt}
-\footnotesize The smallest Benjamini--Hochberg adjusted $p$-value is 0.889 across the 14 full-sample tests. Among 41 advanced projects, industrial legacy within 5 km has a raw $p=0.047$, but the smallest adjusted $p$-value is 0.658. This is an exploratory signal, not evidence of an association.
+\footnotesize The smallest Benjamini--Hochberg adjusted $p$-value is 0.889 across all 14 tests. In the subset of 41 advanced projects, the smallest adjusted $p$-value is 0.658. The nominal industrial-legacy result in that subset ($p=0.047$ before correction) does not remain significant.
 \end{table}
 
-Project status is strongly associated with recorded opposition: the rates are 16.0\% for announced projects, 54.5\% for projects under construction and 60.0\% for projects under review. This pattern may reflect longer public exposure of advanced projects, reverse causality, or more systematic documentation at later stages; the data cannot distinguish these explanations.
+Project status shows a much clearer association. Recorded opposition affects 16.0\% of announced projects, 60.0\% of projects under review and 54.5\% of projects under construction. This pattern may arise because projects at later stages have been public for longer and have had more time to attract opposition. It is also possible that opposition affects project progression, or that it is more consistently documented once a project reaches an advanced stage. These data cannot distinguish between these explanations.
 
-Project capacity is available for 67 of 122 projects. Opposition is recorded for 41.8\% of projects with known capacity and 16.4\% of those with missing capacity (Fisher's exact $p=0.0029$). After controlling for project status, the odds ratio for missing capacity is 0.40 (95\% CI 0.16--1.03, $p=0.059$). Thus, selection into the observed-capacity sample is possible but not established. Capacity is excluded from the full-sample models; this is a limitation for assessing project-size hypotheses, not proof that estimates would be biased.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/status_and_chain.png}
+\caption{Recorded opposition by project status (left) and counts along the sequence from projects to legal challenges and adverse outcomes (right).}
+\label{fig:status}
+\end{figure}
+
+Capacity is reported for 67 of the 122 projects. Recorded opposition is present for 41.8\% of projects with known capacity and 16.4\% of those with missing capacity (Fisher's exact $p=0.0029$). After controlling for project status, the association is weaker: the odds ratio for missing capacity is 0.40 (95\% CI 0.16--1.03, $p=0.059$). The difference raises the possibility that projects with known capacity are a selected group, but the adjusted result does not establish this. Capacity is therefore used only in the restricted descriptive comparison and is not included in the full-sample models.
 
 \section{Logistic regression}
-Announced projects are the reference category. The status-only model uses all 122 projects. The combined model adds four standardised local variables: log data-centre concentration within 10 km, log industrial legacy within 5 km, log population within 5 km, and transport/logistics land-use share within 200 m. Local-variable odds ratios (ORs) are per one-standard-deviation increase. Confidence intervals use HC3 robust standard errors.
-=======
-The brief asks which local factors go with opposition to data-centre (DC) projects in France, with a view to building a criticality scale for site selection. It describes a sequence of events (local opposition, then a legal challenge, then a possible suspension or revocation) and thirteen hypotheses. These cover project size (H1, H12), pressure on the grid, water and land (H2 to H5), DC concentration and the local history of opposition (H6 to H8), proximity to housing and to noisy areas (H9, H10, H13), and socio-economic status (H11).
 
-The dataset describes 476 French sites with 80 columns. It starts from the \emph{Le nuage \'etait sous nos pieds} map of projects and oppositions (updated November 2026), matched with public data from INSEE (population, standard of living), BRGM/CASIAS (former industrial sites), WRI Aqueduct~4.0 and VigiEau (water stress and drought restrictions), and IGN OCS~GE (land use within 200~m and 1~km).
-
-All 354 existing data centres have opposition coded 0, because the source only records opposition against projects. If we kept them, a model would learn to tell existing sites from projects, which says nothing about why projects get opposed. We use existing sites only to compute the concentration variables, and work on the \textbf{122 projects}, 37 of which (30\%) face recorded opposition. Only 7 face a legal challenge (2 temporary suspensions, 1 refusal, 4 pending procedures). That is too few to model, so legal challenges and their outcomes are only described, and opposition is our single target.
-
-The data have three further gaps. Project capacity (MW) is reported for 67 of the 122 projects. No variable measures grid congestion, so H2 cannot be tested. And several columns do not hold what their labels say: the eight columns from \texttt{Median income} to \texttt{Cumulative power within 50 km} contain counts and ratios over 10, 20 and 50~km radii, probably the opposition history needed for H8, while \texttt{Existing data center} contains euro amounts, probably municipal median income. We could not confirm what these columns mean, so we left them out, and H8 is untested.
-
-\section{Descriptive analysis and variable selection}
-Most of the 80 columns measure the same quantity over several radii (5, 10, 20, 50~km), or as both a count and a per-capita ratio. After dropping identifiers, targets, duplicate capacity sources and the mislabelled columns, we sorted the remaining variables into eight families, each tied to one or more hypotheses. Figure~\ref{fig:corr} shows the Spearman correlations within each family on the 122 projects. We used Spearman rather than Pearson because most variables are very skewed and contain many zeros.
-
-Variables within a family are largely redundant. MW-per-inhabitant ratios barely change with the radius ($\rho\approx0.97$), DC counts within 10 and 20~km correlate at 0.90, and population within 5 and 10~km at 0.92. We therefore kept one variable per family, usually the closest radius, and chose it before looking at the link with opposition: picking whichever variable best separates opposed projects would inflate false positives. Water was an exception. Structural stress (Aqueduct category) and drought restrictions actually experienced (VigiEau alert days) are unrelated ($\rho\approx0$), so we kept one of each. For land use we kept the 200~m radius set by the brief. Its categories are weakly correlated with each other, and the 1~km figures are not a substitute ($\rho$ between 0.42 and 0.76 for the same category). Table~\ref{tab:vars} lists the 14 variables retained.
+The first model uses project status only, with announced projects as the reference category. A second model adds four local characteristics: data-centre concentration within 10 km, former industrial sites within 5 km, population within 5 km and transport/logistics land use within 200 m. The local variables are log-transformed where appropriate and standardised; their odds ratios are therefore expressed per one-standard-deviation increase. Confidence intervals use HC3 robust standard errors.
 
 \begin{table}[H]
 \centering\small
-\caption{Variables retained and univariate comparison by opposition (Mann-Whitney test, 122 projects)}
-\label{tab:vars}
-\rowcolors{2}{tablegray}{white}
-\begin{tabular}{llrrr}
-\toprule
-Hypothesis & Variable & Median (no opp.) & Median (opp.) & $p$-value \\
-\midrule
-H1 & Project capacity (MW)$^{*}$ & 180.0 & 197.5 & 0.708 \\
-H1 & MW per 100k inhabitants, 10 km$^{*}$ & 42.2 & 39.1 & 0.814 \\
-H6 & Existing DCs within 10 km & 1 & 4 & 0.119 \\
-H7 & DCs per 100k inhabitants, 10 km & 0.31 & 0.64 & 0.127 \\
-H3 & Aqueduct water-stress category (0 to 4) & 2 & 1 & 0.902 \\
-H3 & Drought alert days per year, 2018 to 2025 & 44.9 & 61.8 & 0.566 \\
-H11 & Standard of living within 10 km (EUR) & 25{,}660 & 25{,}498 & 0.843 \\
-H9 & Population within 5 km & 46{,}998 & 70{,}862 & 0.434 \\
-H4/H5 & Former industrial sites within 5 km & 40 & 32 & 0.883 \\
-H9 & Residential share within 200 m (\%) & 1.6 & 2.0 & 0.880 \\
-H4/H5 & Agriculture and forestry share, 200 m (\%) & 0.0 & 0.0 & 0.747 \\
-H5 & Unused or abandoned share, 200 m (\%) & 0.0 & 0.5 & 0.262 \\
-H10 & Production (industry) share, 200 m (\%) & 0.0 & 0.0 & 0.745 \\
-H10 & Transport and logistics share, 200 m (\%) & 13.1 & 15.8 & 0.280 \\
-\bottomrule
-\end{tabular}
-\\[2pt]{\footnotesize $^{*}$ 67 projects with reported capacity (39 without and 28 with opposition); 85 and 37 projects otherwise.}
-\end{table}
-
-For each retained variable we compared opposed and non-opposed projects with box plots (Figure~\ref{fig:box}) and a two-sided Mann-Whitney test, which works on ranks and copes with skewed distributions. No variable separates the two groups at the 5\% level, and all effect sizes are small (rank-biserial correlation $|r|\le0.17$). The closest is DC concentration within 10~km (H6, H7; $p\approx0.12$): opposed projects have slightly more data centres nearby, with a median of 4 against 1. Unused land and transport land use within 200~m come next ($p$ of 0.26 and 0.28). Neither the dominant land use within 200~m ($\chi^2$, $p=0.69$) nor location in \^Ile-de-France (32\% opposed against 30\%, $p=0.83$) is associated with opposition.
-
-Two checks changed how we set up the regression. First, capacity is not missing at random. Among projects with a reported capacity, 42\% are opposed, against 16\% of the others (Fisher, $p=0.003$), presumably because opposed projects get documented more. An estimate of H1 or H12 on the 67 documented projects would be biased, so we left project size out of the model. Second, project status matters a lot. Only 16\% of announced projects are opposed, against 60\% of projects under review and 55\% of those under construction, probably because many announced projects have not been public long enough to draw opposition. Among the 41 advanced projects alone, one variable falls below 5\%: opposed projects have fewer former industrial sites within 5~km ($p=0.047$). With 14 tests run, we treat this as a weak lead.
-
-These results set up the regression. We model opposition only, on the 122 projects, with status as a control and without project capacity. Because there are only 37 events, we limited the model to four local predictors: DC concentration within 10~km, former industrial sites within 5~km, population within 5~km and transport share within 200~m. Skewed variables are log-transformed, and all four are standardised, so their odds ratios are per one-standard-deviation increase. Going by the univariate results, we expected status to dominate and the local variables to add little.
-
-\section{Logistic regression}
-Announced projects are the reference category. The status-only model uses all 122 projects. The combined model adds the four standardised local variables: log DC concentration within 10~km, log former industrial sites within 5~km, log population within 5~km, and the transport and logistics share of land use within 200~m. An odds ratio (OR) above one means higher odds of recorded opposition than the reference, and below one lower odds. For the local variables, odds ratios are per one-standard-deviation increase. Confidence intervals are HC3 95\% intervals.
->>>>>>> e71483e55586bc7ae4238ee1e29a22370a1accd2
-
-\begin{table}[H]
-\centering\small
-\caption{Status-only model: odds of recorded opposition}
+\caption{Status-only logistic regression}
 \rowcolors{2}{tablegray}{white}
 \begin{tabular}{lrrr}
 \toprule
-Project status & OR & 95\% CI & $p$-value\\
+Project status & Odds ratio & 95\% CI & $p$-value\\
 \midrule
 Under construction & 6.28 & [1.67, 23.66] & 0.007\\
 Under review & 7.85 & [3.06, 20.11] & $<0.001$\\
@@ -130,19 +90,15 @@ Under review & 7.85 & [3.06, 20.11] & $<0.001$\\
 \end{tabular}
 \end{table}
 
-<<<<<<< HEAD
-Both advanced stages have higher estimated odds of recorded opposition than announced projects. This is an association, not a causal effect of project maturity.
-=======
-Projects at both advanced stages have much higher odds of recorded opposition than announced ones: about six times higher under construction and nearly eight times higher under review, and both estimates are significant. This matches the raw opposition rates in Section~2. It does not show that maturity causes opposition, since advanced projects may simply have been public for longer.
->>>>>>> e71483e55586bc7ae4238ee1e29a22370a1accd2
+Both advanced stages have substantially higher estimated odds of recorded opposition than announced projects. This is the clearest association in the analysis, but it should not be read as a causal effect of project maturity. In particular, the data do not tell us when opposition began relative to the project-status changes.
 
 \begin{table}[H]
 \centering\small
-\caption{Combined model: local characteristics, controlling for status (OR per one-SD increase)}
+\caption{Local characteristics in the model controlling for project status}
 \rowcolors{2}{tablegray}{white}
 \begin{tabular}{lrrr}
 \toprule
-Local characteristic & OR & 95\% CI & $p$-value\\
+Local characteristic & Odds ratio & 95\% CI & $p$-value\\
 \midrule
 Data-centre concentration (10 km) & 1.35 & [0.71, 2.57] & 0.361\\
 Industrial legacy (5 km) & 0.99 & [0.50, 1.93] & 0.964\\
@@ -152,38 +108,24 @@ Transport/logistics share (200 m) & 1.20 & [0.69, 2.06] & 0.520\\
 \end{tabular}
 \end{table}
 
-<<<<<<< HEAD
-None of the four local variables is statistically significant, and all confidence intervals include one. The variance inflation factors range from 1.13 to 3.49; the joint HC3 Wald test for the four local coefficients gives $p=0.860$.
-=======
-With status in the model, none of the four local characteristics is significant, and every confidence interval includes one. The point estimates suggest higher odds with DC concentration and transport land use and lower odds with population, while industrial legacy shows no association at all. The intervals are wide, though, so none of these relationships is supported by clear evidence.
->>>>>>> e71483e55586bc7ae4238ee1e29a22370a1accd2
-
-\begin{table}[H]
-\centering\small
-\caption{Model fit and nested comparison}
-\rowcolors{2}{tablegray}{white}
-\begin{tabular}{lrr}
-\toprule
-Fit statistic & Status only & Status + four local variables\\
-\midrule
-Observations & 122 & 122\\
-McFadden pseudo-$R^2$ & 0.152 & 0.161\\
-AIC & 132.90 & 139.63\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-<<<<<<< HEAD
-The nested likelihood-ratio test gives $\chi^2(4)=1.265$, $p=0.867$. The four local predictors therefore do not provide detectable improvement over the status-only model in this sample and specification. This does not show that local context is irrelevant; there are only 37 opposition cases and the estimates are imprecise.
+None of the four local variables is statistically significant, and all confidence intervals include one. The estimates are imprecise, so they do not rule out potentially relevant local effects. However, adding these variables does not improve the model: the likelihood-ratio test against the status-only specification gives $\chi^2(4)=1.265$ ($p=0.867$), while AIC rises from 132.90 to 139.63. The local variables add no detectable explanatory information in this specification.
 
 \section{PCA as a robustness check}
-PCA was applied to 13 well-defined, fully observed numerical local-environment variables for the 122 projects. Project status was excluded from the PCA and entered separately in the logistic regression. Capacity was excluded because it is missing for 55 projects; ambiguous columns, identifiers, outcomes and legal variables were also excluded. Three count variables were transformed using $\log(1+x)$, and all 13 inputs were standardised.
 
-The first three components explain 48.0\% of total predictor variance. PC1 (23.2\%) mainly represents a built-up, densely populated environment, with positive loadings for population (0.53), data-centre concentration (0.50) and industrial legacy (0.43). PC2 and PC3 combine several different characteristics and have no simple interpretation. Three components are a parsimonious exploratory choice, not a uniquely determined solution; five components have eigenvalues above one.
+A principal component analysis was used to check whether combining the local variables into broader dimensions would reveal a pattern that was not apparent when they were considered individually. The PCA uses 13 well-defined, fully observed numerical local-environment variables. Project status is kept outside the PCA and entered separately in the logistic regression. Capacity, ambiguous columns, identifiers and outcome variables are excluded. Three skewed count variables are transformed using $\log(1+x)$, and all inputs are standardised.
+
+The first three components explain 48.0\% of the total variance. The first component (23.2\%) is mainly associated with population, nearby data-centre concentration and former industrial sites. It can be read broadly as a built-up and developed local environment. The next two components combine several different land-use, socio-economic and environmental measures and are less straightforward to interpret. Three components are retained for a compact exploratory model; this is a practical choice rather than a uniquely determined number. The conclusion below is unchanged when between one and six components are used.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/pca_summary.png}
+\caption{Explained variance and loadings for the first three principal components.}
+\label{fig:pca}
+\end{figure}
 
 \begin{table}[H]
 \centering\small
-\caption{PCA logistic model compared with status only}
+\caption{Status-only model and model with the first three principal components}
 \rowcolors{2}{tablegray}{white}
 \begin{tabular}{lrr}
 \toprule
@@ -191,62 +133,37 @@ Fit statistic & Status only & Status + first 3 PCs\\
 \midrule
 AIC & 132.90 & 137.24\\
 McFadden pseudo-$R^2$ & 0.152 & 0.164\\
-Cross-validated mean AUC & 0.669 & 0.683\\
+Mean cross-validated AUC & 0.669 & 0.683\\
 \bottomrule
 \end{tabular}
 \vspace{2pt}
-\par\footnotesize Likelihood-ratio test for adding the three PCs: $\chi^2(3)=1.656$, $p=0.647$. The AUC standard deviations across 30 random 5-fold splits are 0.014 (status only) and 0.027 (status + PCs).
+\par\noindent\footnotesize Likelihood-ratio test for adding the PCs: $\chi^2(3)=1.656$, $p=0.647$. Across 30 repeated five-fold splits, the standard deviations of AUC are 0.014 (status only) and 0.027 (status + PCs).
 \end{table}
 
-None of the three PC coefficients is individually significant: the odds ratios are 1.05 (PC1, $p=0.738$), 0.85 (PC2, $p=0.394$) and 0.87 (PC3, $p=0.465$). The PCA model does not improve the status-only model: the likelihood-ratio test is not significant and AIC is higher. The 0.014 difference in mean cross-validated AUC is within split-to-split variability and should not be presented as an improvement. Retaining between one and six components leads to the same conclusion (likelihood-ratio $p$-values from 0.581 to 0.861; AIC always above the status-only model). PCA is therefore a robustness check: it confirms that summarising the local variables does not reveal additional detectable information beyond status. It is not a better-performing alternative model.
+The small difference in mean AUC should not be interpreted as an improvement: it is modest relative to the variation between cross-validation splits. The likelihood-ratio test is not significant, AIC is higher, and none of the three component coefficients is individually significant. The same conclusion holds when the number of components is varied from one to six. In this dataset, PCA does not uncover additional detectable information beyond project status. Its role here is as a robustness check, not as a better predictive model.
 
-\section{Limitations and coverage of the hypotheses}
-The sample and available variables do not allow every hypothesis in the course brief to be assessed. Three limitations are particularly relevant:
+\section{Limitations and hypotheses that could not be fully assessed}
+
+The analysis does not cover every hypothesis in the course brief to the same extent.
 
 \begin{itemize}
-\setlength\itemsep{0.15em}
-\item \textbf{H1 -- project size.} Capacity is observed for only 67 projects, and its availability is associated with opposition before adjustment. After controlling for status, the association is weaker and does not reach the 5\% level ($p=0.059$). Capacity is therefore not included in the full-sample regression. The univariate capacity comparison is restricted to the 67 observed projects, so the project-size hypothesis is only partially assessed.
-\item \textbf{H10 -- noisy surroundings and residential exposure.} The brief proposes that nearby high-noise areas attenuate the effect of residential proximity. The dataset contains land-use shares that can serve only as rough proxies for industrial or transport surroundings; it does not directly measure noise levels, traffic intensity or the number of exposed households. The proposed interaction is therefore not estimated.
-\item \textbf{H13 -- residential proximity interacted with data-centre concentration.} Residential land-use share within 200 m is not a direct measure of distance to dwellings or the number of residents exposed. With only 37 opposition cases, an additional interaction would also be estimated imprecisely. The H13 interaction is not estimated in this version.
+\setlength\itemsep{0.18em}
+\item \textbf{H1 -- project size.} Capacity is available for only 67 projects. Its availability is associated with opposition in the unadjusted comparison, but the association weakens after controlling for status ($p=0.059$). The project-size comparison is therefore restricted to the observed-capacity subset, and the hypothesis is only partially assessed.
+\item \textbf{H10 -- noisy surroundings.} The available production and transport land-use shares are, at best, rough indicators of the surrounding environment. There are no direct measurements of noise, traffic intensity or the number of households exposed. The proposed interaction involving noise and residential exposure is consequently not estimated.
+\item \textbf{H13 -- residential proximity and data-centre concentration.} Residential land-use share within 200 m does not measure distance to individual dwellings or the number of residents exposed. With only 37 recorded opposition cases, an interaction involving residential exposure and data-centre concentration would also be estimated imprecisely. H13 is not estimated in this version.
 \end{itemize}
 
-Other constraints include the absence of a suitable grid-congestion measure for H2, uncertain definitions of several columns relevant to H8, and only seven legal challenges for H12. Land-use shares are often zero, which is not ideal for standard PCA. Project status may itself be affected by opposition. Finally, the target is documented rather than independently verified opposition, and the coverage of the source map cannot be assessed from the workbook.
+There are further gaps. No suitable grid-congestion measure is available for H2. Several columns that may be relevant to H8 have uncertain definitions and were not used. Only seven legal challenges are recorded, which is insufficient to model legal outcomes under H12. More generally, the outcome is documented opposition from the source map, not an independently verified measure of all opposition. Differences in the map's coverage may therefore affect which cases are observed.
 
 \section{Conclusion}
-The clearest empirical association is between project status and recorded opposition. None of the selected local variables improves the status-only logistic model, and the PCA robustness check reaches the same conclusion. These results do not demonstrate that local environmental or social conditions are unimportant; rather, this dataset, with 122 projects and 37 recorded opposition cases, does not provide sufficiently precise evidence to construct a statistically validated site-selection score. Better project-capacity coverage, direct measures of noise and residential exposure, clearer variable definitions, and more legal-challenge observations would be needed for a stronger assessment.
 
-\section*{Source}
-Natixis, \emph{Datacenters \& sustainable finance: how can geolocated data and statistical analysis inform investment decisions?}, course presentation, Q4 2026, slides 63--66 (hypotheses and proposed analytical framework). Statistical results are computed from the accompanying ENSAE project workbook.
-=======
-The four local variables raise the pseudo-$R^2$ only slightly, and the AIC gets worse. The nested likelihood-ratio test finds no improvement over the status-only model ($\chi^2(4)=1.265$, $p=0.867$), so in this sample and specification the local variables add no detectable explanatory power. That does not prove local context is irrelevant: only 37 projects face opposition, and the confidence intervals are wide.
+The main result is not that local conditions do not matter. It is that, with the variables and observations currently available, their relationship with recorded opposition is difficult to identify. Across the 14 univariate comparisons, no local variable survives multiple-testing correction. In the logistic regression, the four selected local variables do not improve on a model containing project status alone. Replacing them with principal components leads to the same conclusion. The modest increase in cross-validated AUC for the PCA model is not stable enough to count as evidence of better prediction.
 
-\section{Conclusion}
-Recorded opposition goes with project maturity: announced projects are opposed far less often than projects under review or under construction. None of the 14 selected variables is significant in the univariate comparisons on the full sample, and the industrial-legacy result among advanced projects is a weak, exploratory lead. Adding four local variables does not improve the status-only logistic model ($p=0.867$). The dataset cannot yet support a site-selection score: project capacity is often missing, some variables are of uncertain meaning, there is no grid-congestion measure for H2, and there are only seven legal challenges for H12. We did not estimate H13.
+Project status is strongly associated with recorded opposition: projects under review or construction have much higher odds of opposition being documented than announced projects. But status may reflect how long a project has been visible, and it may itself be affected by opposition. It is therefore useful as a descriptive indicator, not as a causal explanation or a stand-alone site-selection criterion.
 
-\section{References}
-{\small
-\begin{itemize}\setlength{\itemsep}{0pt}
-\item Le nuage \'etait sous nos pieds (2026). \emph{Carte des data centers, des projets et des contestations en France}, uMap, updated 23/11/2026.
-\item INSEE. Geo API (municipalities and populations) and Filosofi 2023 (median standard of living).
-\item BRGM, G\'eorisques. CASIAS inventory of former industrial and service sites.
-\item World Resources Institute (2023). Aqueduct 4.0, baseline water stress.
-\item Minist\`ere de la Transition \'ecologique. VigiEau, daily history of water restrictions.
-\item IGN. OCS GE 2.0, large-scale land cover.
-\end{itemize}}
+At this stage, the data do not support a validated criticality score for site selection. The most useful next step is not to add more terms to the current models, but to improve the underlying information: obtain capacity for more projects, clarify the ambiguous columns, measure residential exposure and noise more directly, and record the timing and outcomes of opposition and legal challenges. With those improvements, the analysis could move from exploratory associations towards a more informative assessment of site-level risk.
 
-\appendix
-\section*{Appendix: figures}
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{figures/correlations_families.png}
-\caption{Spearman correlations between variables of the same family (122 projects). Panel I compares each land-use category at 200~m and 1~km.}
-\label{fig:corr}
-\end{figure}
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth]{figures/boxplots_opposition.png}
-\caption{Retained variables by presence of local opposition, with two-sided Mann-Whitney $p$-values and rank-biserial effect sizes. Bottom right: opposition rate by whether project capacity is reported.}
-\label{fig:box}
-\end{figure}
->>>>>>> e71483e55586bc7ae4238ee1e29a22370a1accd2
+\vspace{0.4em}
+{\small\textit{Data and analytical framework:} accompanying ENSAE project workbook and Natixis course presentation, \emph{Datacenters \& sustainable finance: how can geolocated data and statistical analysis inform investment decisions?}, Q4 2026, slides 63--66.}
+
 \end{document}
