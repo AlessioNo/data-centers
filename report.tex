@@ -31,35 +31,76 @@
 
 \section{Objective and data}
 
-This study examines two related questions: which characteristics are associated with recorded opposition to data-centre projects in France, and whether local geographical data can help screen sites before a project is announced. The distinction matters because project status is not known at the site-selection stage.
+The brief asks which local factors go with opposition to data-centre (DC) projects in France, with a view to building
+a criticality scale for site selection. It describes a sequence of events (local opposition, then a legal challenge, then a
+possible suspension or revocation) and thirteen hypotheses. These cover project size (H1, H12), pressure on the grid,
+water and land (H2 to H5), DC concentration and the local history of opposition (H6 to H8), proximity to housing
+and to noisy areas (H9, H10, H13), and socio-economic status (H11).
 
-The workbook contains 476 sites and 80 variables. We analyse the 122 projects, excluding 354 existing data centres: the source records opposition against projects, so coding existing centres as non-opposed would mix different populations. Of the 122 projects, 37 (30.3\%) have recorded opposition. Only seven face a legal challenge (two temporary suspensions, one refusal and four ongoing procedures), too few to model legal outcomes.
+The dataset describes 476 French sites with 80 columns. It starts from the \textit{Le nuage était sous nos pieds} map of
+projects and oppositions (updated November 2026), matched with public data from INSEE (population, standard
+of living), BRGM/CASIAS (former industrial sites), WRI Aqueduct 4.0 and VigiEau (water stress and drought
+restrictions), and IGN OCS GE (land use within 200 m and 1 km).
 
-The outcome comes from the map \emph{Le nuage était sous nos pieds} (updated 23 November 2026). Other variables come from INSEE (Geo API and Filosofi 2023), BRGM/Géorisques (CASIAS), WRI Aqueduct 4.0, VigiEau and IGN OCS GE 2.0. Capacity is available for only 67 projects; there is no suitable grid-congestion measure, and some column labels do not match their contents. We exclude those ambiguous columns. The legal-consequence field also needs clarification: one project has a recorded consequence despite no legal challenge, and the file does not say what ``Refused'' refers to: it is coded as non-adverse, which fits the course definition (slide 64) only if a challenge was dismissed.
+All 354 existing data centres have opposition coded 0, because the source only records opposition against projects. If
+we kept them, a model would learn to tell existing sites from projects, which says nothing about why projects get
+opposed. We use existing sites only to compute the concentration variables, and work on the \textbf{122 projects}, 37 of
+which (30\%) face recorded opposition. Only 7 face a legal challenge (2 temporary suspensions, 1 refusal, 4 pending
+procedures). That is too few to model, so legal challenges and their outcomes are only described, and opposition is
+our single target.
+
+The data have three further gaps. Project capacity (MW) is reported for 67 of the 122 projects. No variable measures
+grid congestion, so H2 cannot be tested. And several columns do not hold what their labels say: the eight columns
+from \texttt{Median income} to \texttt{Cumulative power within 50 km} contain counts and ratios over 10, 20 and 50 km radii,
+probably the opposition history needed for H8, while \texttt{Existing data center} contains euro amounts, probably
+municipal median income. We could not confirm what these columns mean, so we left them out, and H8 is untested.
 
 \section{Exploratory analysis}
 
-We compare opposed and non-opposed projects on 14 variables covering project size, data-centre concentration, water, socio-economic context, population, industrial legacy and land use. Two-sided Mann--Whitney tests find no significant difference at the 5\% level; all rank-biserial effect sizes are small ($|r|\leq 0.17$).
+Most of the 80 columns measure the same quantity over several radii (5, 10, 20, and 50 km), or report it both as a count and as a per-capita ratio. After dropping identifiers, outcome variables, duplicate capacity measures, and columns with unclear labels, we grouped the remaining variables into eight families, each linked to one or more hypotheses. Figure~1 shows the Spearman correlations within each family for the 122 projects. We use Spearman rather than Pearson correlations because most variables are highly skewed and contain many zeros.
 
-The largest difference is in nearby data-centre concentration: the median within 10 km is four for opposed projects and one for the others ($p=0.119$). The per-capita measure gives a similar result ($p=0.127$). Neither is statistically significant. In the 41 advanced projects, industrial legacy has a nominal $p$-value of 0.047, but its smallest adjusted $p$-value is 0.658. It is not evidence of a reliable association.
+Variables within each family are largely redundant. For example, MW-per-inhabitant ratios change little with the radius ($\rho \approx 0.97$), data-centre counts within 10 and 20 km are correlated at 0.90, and population within 5 and 10 km is correlated at 0.92. We therefore retained one variable per family, usually the closest radius, and made this choice before examining its association with opposition. Selecting the variable that best separates opposed and non-opposed projects would increase the risk of false positives. Water was an exception: structural water stress (Aqueduct category) and drought restrictions actually experienced (VigiEau alert days) are almost unrelated ($\rho \approx 0$), so we retained one measure of each. For land use, we kept the 200 m radius specified in the brief. The land-use categories are weakly correlated with one another, while the 1 km measures are not interchangeable with their 200 m counterparts (correlations range from 0.42 to 0.76 for the same category). Table~\ref{tab:univariate} lists the 14 variables retained.
 
-\begin{table}[H]
-\centering\small
-\caption{The four smallest $p$-values among the 14 univariate comparisons, projects with and without recorded opposition}
-\rowcolors{2}{tablegray}{white}
-\begin{tabularx}{\textwidth}{@{}Xrrr@{}}
-\toprule
-Variable & No opposition median & Opposition median & $p$-value\\
-\midrule
-Existing data centres within 10 km & 1 & 4 & 0.119\\
-Data centres per 100,000 inhabitants (10 km) & 0.31 & 0.64 & 0.127\\
-Unused or abandoned land share (200 m, \%) & 0.0 & 0.5 & 0.262\\
-Transport/logistics land share (200 m, \%) & 13.1 & 15.8 & 0.280\\
-\bottomrule
-\end{tabularx}
-\vspace{2pt}
-\footnotesize The smallest Benjamini--Hochberg adjusted $p$-value is 0.889 across all 14 tests. In the subset of 41 advanced projects, the smallest adjusted $p$-value is 0.658. The nominal industrial-legacy result in that subset ($p=0.047$ before correction) does not remain significant.
+\begin{table}[htbp]
+    \centering
+    \caption{Variables retained and univariate comparison by opposition (Mann--Whitney test, 122 projects)}
+    \label{tab:univariate}
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \renewcommand{\arraystretch}{1.08}
+    \begin{tabularx}{\textwidth}{@{}lXrrr@{}}
+        \toprule
+        Hypothesis & Variable & Median (no opp.) & Median (opp.) & $p$-value \\
+        \midrule
+        H1     & Project capacity (MW)$^{*}$                 & 180.0   & 197.5   & 0.708 \\
+        H1     & MW per 100k inhabitants, 10 km$^{*}$        & 42.2    & 39.1    & 0.814 \\
+        H6     & Existing DCs within 10 km                    & 1       & 4       & 0.119 \\
+        H7     & DCs per 100k inhabitants, 10 km              & 0.31    & 0.64    & 0.127 \\
+        H3     & Aqueduct water-stress category (0 to 4)      & 2       & 1       & 0.902 \\
+        H3     & Drought alert days per year, 2018--2025      & 44.9    & 61.8    & 0.566 \\
+        H11    & Standard of living within 10 km (EUR)        & 25,660  & 25,498  & 0.843 \\
+        H9     & Population within 5 km                       & 46,998  & 70,862  & 0.434 \\
+        H4/H5  & Former industrial sites within 5 km           & 40      & 32      & 0.883 \\
+        H9     & Residential share within 200 m (\%)          & 1.6     & 2.0     & 0.880 \\
+        H4/H5  & Agriculture and forestry share, 200 m (\%)   & 0.0     & 0.0     & 0.747 \\
+        H5     & Unused or abandoned share, 200 m (\%)        & 0.0     & 0.5     & 0.262 \\
+        H10    & Production (industry) share, 200 m (\%)      & 0.0     & 0.0     & 0.745 \\
+        H10    & Transport and logistics share, 200 m (\%)    & 13.1    & 15.8    & 0.280 \\
+        \bottomrule
+    \end{tabularx}
+
+    \vspace{2pt}
+    \begin{minipage}{\textwidth}
+        \footnotesize
+        $^{*}$ 67 projects with reported capacity (39 without and 28 with opposition); 85 and 37 projects otherwise.
+    \end{minipage}
 \end{table}
+
+For each retained variable, we compared opposed and non-opposed projects using box plots (Figure~2) and a two-sided Mann--Whitney test, which compares the ranks of the observations and is suitable for skewed distributions. None of the 14 variables differs significantly between the two groups at the 5\% level, and all effect sizes are small (absolute rank-biserial correlations no greater than 0.17). The largest differences concern the number of existing data centres within 10 km (H6; $p=0.119$): opposed projects have a median of four nearby data centres, compared with one for non-opposed projects. Unused land and transport land use within 200 m follow ($p=0.262$ and $p=0.280$). Neither the dominant land-use category within 200 m ($\chi^2$ test, $p=0.69$) nor location in Île-de-France (32\% opposed versus 30\%, Fisher's exact test, $p=0.83$) is associated with recorded opposition.
+
+Two checks affected the regression specification. First, capacity is reported for only 67 projects. Among these, 42\% have recorded opposition, compared with 16\% of projects with missing capacity (Fisher's exact test, $p=0.003$). The association suggests that projects with known capacity may be a selected group, but it does not establish why capacity is missing. We therefore do not include project size in the full-sample model. Second, project status is strongly associated with recorded opposition. Opposition is recorded for 16\% of announced projects, 60\% of projects under review, and 55\% of projects under construction. This may partly reflect the fact that announced projects have been public for less time. Among the 41 advanced projects, former industrial sites within 5 km is the only variable with a nominal $p$-value below 0.05 ($p=0.047$). Since 14 variables were tested, this result is treated as exploratory.
+
+These results motivate the regression analysis. We model recorded opposition for the 122 projects, include project status as a control, and exclude project capacity. With only 37 opposition cases, we limit the model to four local predictors: data-centre concentration within 10 km, former industrial sites within 5 km, population within 5 km, and transport/logistics land use within 200 m. Skewed variables are log-transformed, and all four predictors are standardised, so their odds ratios correspond to a one-standard-deviation increase. Based on the univariate comparisons, we expect project status to account for more of the observed variation than the local variables.
 
 Opposition is recorded for 16.0\% of announced projects, 60.0\% of projects under review and 54.5\% of projects under construction. Later-stage projects may have been public for longer, giving opposition more time to emerge. Opposition may also affect project progression. The data cannot distinguish these explanations.
 
