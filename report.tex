@@ -61,18 +61,17 @@ Most of the 80 columns measure the same quantity over several radii (5, 10, 20, 
 
 Variables within each family are largely redundant. For example, MW-per-inhabitant ratios change little with the radius ($\rho \approx 0.97$), data-centre counts within 10 and 20 km are correlated at 0.90, and population within 5 and 10 km is correlated at 0.92. We therefore retained one variable per family, usually the closest radius, and made this choice before examining its association with opposition. Selecting the variable that best separates opposed and non-opposed projects would increase the risk of false positives. Water was an exception: structural water stress (Aqueduct category) and drought restrictions actually experienced (VigiEau alert days) are almost unrelated ($\rho \approx 0$), so we retained one measure of each. For land use, we kept the 200 m radius specified in the brief. The land-use categories are weakly correlated with one another, while the 1 km measures are not interchangeable with their 200 m counterparts (correlations range from 0.42 to 0.76 for the same category). Table~\ref{tab:univariate} lists the 14 variables retained.
 
-\begin{table}[htbp]
+\begin{table}[H]
     \centering
     \caption{Variables retained and univariate comparison by opposition (Mann--Whitney test, 122 projects)}
-    \rowcolors{2}{tablegray}{white}
+    \rowcolors{1}{tablegray}{white}
     \label{tab:univariate}
-    \small
-    \setlength{\tabcolsep}{4pt}
-    \renewcommand{\arraystretch}{1.08}
     \begin{tabularx}{\textwidth}{@{}lXrrr@{}}
         \toprule
+        \hiderowcolors
         Hypothesis & Variable & Median (no opp.) & Median (opp.) & $p$-value \\
         \midrule
+        \showrowcolors
         H1     & Project capacity (MW)$^{*}$                 & 180.0   & 197.5   & 0.708 \\
         H1     & MW per 100k inhabitants, 10 km$^{*}$        & 42.2    & 39.1    & 0.814 \\
         H6     & Existing DCs within 10 km                    & 1       & 4       & 0.119 \\
@@ -89,14 +88,12 @@ Variables within each family are largely redundant. For example, MW-per-inhabita
         H10    & Transport and logistics share, 200 m (\%)    & 13.1    & 15.8    & 0.280 \\
         \bottomrule
     \end{tabularx}
-
     \vspace{2pt}
     \begin{minipage}{\textwidth}
         \footnotesize
-        $^{*}$ 67 projects with reported capacity (39 without and 28 with opposition); 85 and 37 projects otherwise.
+        \centering $^{*}$ 67 projects with reported capacity (39 without and 28 with opposition); 85 and 37 projects otherwise.
     \end{minipage}
 \end{table}
-
 For each retained variable, we compared opposed and non-opposed projects using box plots (Figure~2) and a two-sided Mann--Whitney test, which compares the ranks of the observations and is suitable for skewed distributions. None of the 14 variables differs significantly between the two groups at the 5\% level, and all effect sizes are small (absolute rank-biserial correlations no greater than 0.17). The largest differences concern the number of existing data centres within 10 km (H6; $p=0.119$): opposed projects have a median of four nearby data centres, compared with one for non-opposed projects. Unused land and transport land use within 200 m follow ($p=0.262$ and $p=0.280$). Neither the dominant land-use category within 200 m ($\chi^2$ test, $p=0.69$) nor location in Île-de-France (32\% opposed versus 30\%, Fisher's exact test, $p=0.83$) is associated with recorded opposition.
 
 Two checks affected the regression specification. First, capacity is reported for only 67 projects. Among these, 42\% have recorded opposition, compared with 16\% of projects with missing capacity (Fisher's exact test, $p=0.003$). The association suggests that projects with known capacity may be a selected group, but it does not establish why capacity is missing. We therefore do not include project size in the full-sample model. Second, project status is strongly associated with recorded opposition. Opposition is recorded for 16\% of announced projects, 60\% of projects under review, and 55\% of projects under construction. This may partly reflect the fact that announced projects have been public for less time. Among the 41 advanced projects, former industrial sites within 5 km is the only variable with a nominal $p$-value below 0.05 ($p=0.047$). Since 14 variables were tested, this result is treated as exploratory.
