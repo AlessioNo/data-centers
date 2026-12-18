@@ -1,0 +1,163 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage[margin=1.45cm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs,tabularx,array}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.20em}
+\renewcommand{\arraystretch}{1.0}
+\setlength{\tabcolsep}{5pt}\setlength{\textfloatsep}{7pt}\setlength{\intextsep}{7pt}
+\captionsetup[table]{font=small,labelfont=bf,skip=3pt}
+\captionsetup[figure]{font=small,labelfont=bf,skip=3pt}
+\definecolor{tablegray}{gray}{0.94}
+
+\title{\vspace{-1.3em}\textbf{Local Opposition to Data-Centre Projects in France}\\[-0.2em]
+\large Exploratory statistical analysis}
+\author{Alessio Nocera \and Tom\`as Planelles}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.8em}
+
+\section{Objective and data}
+
+This study examines two related questions: which characteristics are associated with recorded opposition to data-centre projects in France, and whether local geographical data can help screen sites before a project is announced. The distinction matters because project status is not known at the site-selection stage.
+
+The workbook contains 476 sites and 80 variables. We analyse the 122 projects, excluding 354 existing data centres: the source records opposition against projects, so coding existing centres as non-opposed would mix different populations. Of the 122 projects, 37 (30.3\%) have recorded opposition. Only seven face a legal challenge (two temporary suspensions, one refusal and four ongoing procedures), too few to model legal outcomes.
+
+The outcome comes from the map \emph{Le nuage était sous nos pieds} (updated 23 November 2026). Other variables come from INSEE (Geo API and Filosofi 2023), BRGM/Géorisques (CASIAS), WRI Aqueduct 4.0, VigiEau and IGN OCS GE 2.0. Capacity is available for only 67 projects; there is no suitable grid-congestion measure, and some column labels do not match their contents. We exclude those ambiguous columns. The legal-consequence field also needs clarification: one project has a recorded consequence despite no legal challenge, and the file does not say what ``Refused'' refers to: it is coded as non-adverse, which fits the course definition (slide 64) only if a challenge was dismissed.
+
+\section{Exploratory analysis}
+
+We compare opposed and non-opposed projects on 14 variables covering project size, data-centre concentration, water, socio-economic context, population, industrial legacy and land use. Two-sided Mann--Whitney tests find no significant difference at the 5\% level; all rank-biserial effect sizes are small ($|r|\leq 0.17$).
+
+The largest difference is in nearby data-centre concentration: the median within 10 km is four for opposed projects and one for the others ($p=0.119$). The per-capita measure gives a similar result ($p=0.127$). Neither is statistically significant. In the 41 advanced projects, industrial legacy has a nominal $p$-value of 0.047, but its smallest adjusted $p$-value is 0.658. It is not evidence of a reliable association.
+
+\begin{table}[H]
+\centering\small
+\caption{The four smallest $p$-values among the 14 univariate comparisons, projects with and without recorded opposition}
+\rowcolors{2}{tablegray}{white}
+\begin{tabularx}{\textwidth}{@{}Xrrr@{}}
+\toprule
+Variable & No opposition median & Opposition median & $p$-value\\
+\midrule
+Existing data centres within 10 km & 1 & 4 & 0.119\\
+Data centres per 100,000 inhabitants (10 km) & 0.31 & 0.64 & 0.127\\
+Unused or abandoned land share (200 m, \%) & 0.0 & 0.5 & 0.262\\
+Transport/logistics land share (200 m, \%) & 13.1 & 15.8 & 0.280\\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\footnotesize The smallest Benjamini--Hochberg adjusted $p$-value is 0.889 across all 14 tests. In the subset of 41 advanced projects, the smallest adjusted $p$-value is 0.658. The nominal industrial-legacy result in that subset ($p=0.047$ before correction) does not remain significant.
+\end{table}
+
+Opposition is recorded for 16.0\% of announced projects, 60.0\% of projects under review and 54.5\% of projects under construction. Later-stage projects may have been public for longer, giving opposition more time to emerge. Opposition may also affect project progression. The data cannot distinguish these explanations.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/status_and_chain.pdf}
+\caption{Recorded opposition by project status (left) and counts along the sequence from projects to legal challenges and adverse outcomes (right).}
+\label{fig:status}
+\end{figure}
+
+For the 67 projects with reported capacity, the univariate comparisons give $p=0.708$ for capacity in MW and $p=0.814$ for MW per 100,000 inhabitants. However, opposition is recorded for 41.8\% of projects with known capacity and 16.4\% with missing capacity (Fisher's exact $p=0.0029$). After controlling for status, this association weakens (OR for missing capacity 0.40, 95\% CI [0.16, 1.03], $p=0.059$). Selection into the observed-capacity group is possible but not established, so capacity is excluded from the full-sample models.
+
+\section{Logistic regression}
+
+We fit three logistic models. The local-only model uses four geographical variables: data-centre concentration within 10 km, former industrial sites within 5 km, population within 5 km, and transport/logistics land use within 200 m. It addresses the site-screening question because it does not use project status. The status-only model describes the association with project stage. The third model adds the four local variables to status; it asks whether they provide information beyond project stage. Status is not a suitable input for screening an undeveloped site and may itself be affected by local conditions or opposition. These four variables were chosen after the univariate screening, so they are the most promising candidates rather than a neutral set. Skewed variables are log-transformed and standardised. Confidence intervals use HC3 robust standard errors.
+
+\begin{table}[H]
+\centering\small
+\caption{Status-only logistic regression}
+\rowcolors{2}{tablegray}{white}
+\begin{tabular}{lrrr}
+\toprule
+Project status & Odds ratio & 95\% CI & $p$-value\\
+\midrule
+Under construction & 6.28 & [1.67, 23.66] & 0.007\\
+Under review & 7.85 & [3.06, 20.11] & $<0.001$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Compared with announced projects, the estimated odds of recorded opposition are higher for projects under construction (6.28) and under review (7.85). This is an association, not evidence that project maturity causes opposition. The status-only model is useful for describing recorded opposition, but it cannot be used to screen a site before a project exists.
+
+\begin{table}[H]
+\centering\small
+\caption{Local characteristics in the model controlling for project status}
+\rowcolors{2}{tablegray}{white}
+\begin{tabular}{lrrr}
+\toprule
+Local characteristic & Odds ratio & 95\% CI & $p$-value\\
+\midrule
+Data-centre concentration (10 km) & 1.35 & [0.71, 2.57] & 0.361\\
+Industrial legacy (5 km) & 0.99 & [0.50, 1.93] & 0.964\\
+Population (5 km) & 0.76 & [0.38, 1.51] & 0.428\\
+Transport/logistics share (200 m) & 1.20 & [0.69, 2.06] & 0.520\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+None of the four local variables is significant; their 95\% confidence intervals range from 0.38 to 2.57 and include one, so moderate associations cannot be ruled out. The combined model estimates six slope coefficients from 37 opposition cases, a limited basis for precise estimates. Adding the local variables to status does not improve fit: the likelihood-ratio test gives $\chi^2(4)=1.265$ ($p=0.867$), and AIC rises from 132.90 to 139.63. This conditional comparison is not the site-screening test, since status may lie downstream of local conditions or opposition.
+
+\section{PCA as a robustness check}
+
+PCA combines 13 well-defined, fully observed numerical variables describing the local environment. Status remains outside the PCA and enters the logistic regression separately. Capacity, ambiguous columns, identifiers and outcome variables are excluded. Three skewed counts are transformed using $\log(1+x)$, and all variables are standardised.
+
+The first three components explain 48.0\% of the variance. PC1 explains 23.2\% and is mainly associated with population, nearby data centres and former industrial sites. The next two components are harder to interpret. We use three components for the main comparison; using between one and six gives the same conclusion.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/pca_summary.pdf}
+\caption{Explained variance and loadings for the first three principal components.}
+\label{fig:pca}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Exploratory model comparison}
+\rowcolors{2}{tablegray}{white}
+\begin{tabular}{lrr}
+\toprule
+Model & Mean cross-validated AUC & SD across splits\\
+\midrule
+Local variables only & 0.531 & 0.038\\
+Status only & 0.669 & 0.014\\
+Status + four local variables & 0.657 & 0.026\\
+Status + first three PCs & 0.683 & 0.027\\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+\par\noindent\footnotesize AUC is averaged over 30 repeated stratified five-fold splits. For the local-only model, the in-sample likelihood-ratio test against the intercept-only model gives $p=0.315$. For status + local variables, the nested test against status only gives $p=0.867$. For status + PCs, it gives $p=0.647$. The SD describes variation across splits, not a confidence interval.
+\end{table}
+
+\noindent\footnotesize Because the four local predictors were selected using the full sample before cross-validation, the AUCs for models using local variables should be interpreted as exploratory rather than as independent estimates of out-of-sample predictive performance.\normalsize
+
+The local-only model performs close to chance (AUC 0.531), and its likelihood-ratio test is not significant ($p=0.315$). This is the most direct result for site screening: the four selected local variables do not distinguish opposed from non-opposed projects well in this sample. The status-adjusted model and the PCA model answer different, conditional questions. PCA does not improve the status-only model: its likelihood-ratio test gives $p=0.647$, AIC rises from 132.90 to 137.24, and the small AUC increase from 0.669 to 0.683 is within split-to-split variation. The conclusion is unchanged with one to six components.
+
+\section{Limitations}
+
+H3, H5, H6, H7, H9 and H11 are assessed only through proxy variables in the univariate comparisons and, in part (H5, H6, H9), through the four-variable model; none shows a detectable association. H1 is only partially assessed because capacity is reported for 67 projects; the observed-value comparisons are inconclusive, and capacity reporting differs by opposition status (Section 2). H10 cannot be tested directly: production and transport land-use shares are only rough proxies for noise, with no measurements of noise levels or exposed households. H13 is also untested because residential land-use share within 200 m does not measure distance to homes or the number of residents exposed.
+
+H2 requires a grid-congestion measure, and H8 requires clarification of columns whose labels do not match their contents. Seven legal challenges are too few to model H12. The outcome is opposition recorded on one activist/local-struggle map, not a complete independent measure; uneven coverage may affect which cases appear in the data. The sample also contains only sites where a project was proposed, so sites abandoned early, possibly because of anticipated opposition, are not observed.
+
+\enlargethispage{4\baselineskip}
+
+\section{Conclusion}
+
+The local-only model is the direct test of site screening. Its cross-validated AUC is 0.531 and its likelihood-ratio test gives $p=0.315$, so the selected variables do not distinguish opposed from non-opposed projects well in this sample. Moderate effects cannot be ruled out with only 37 opposition cases. Project status is strongly associated with recorded opposition, but it is unavailable at the site-selection stage and may itself be affected by local conditions or opposition. PCA does not change the conclusions. The data are not yet sufficient for a reliable criticality score; better capacity coverage, clearer definitions and direct measures of noise and residential exposure are needed.
+
+\vspace{0.4em}
+{\footnotesize\textit{Sources:} ENSAE project workbook; Natixis, \emph{Datacenters \& sustainable finance}, Q4 2026, slides 63--66.}
+
+\end{document}
